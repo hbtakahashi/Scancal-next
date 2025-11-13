@@ -7,7 +7,9 @@ export async function GET() {
     const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
     
     // 認証が完了した後にGoogleが結果を返すURL
-    const REDIRECT_URI = 'http://localhost:3000/api/auth/callback'; 
+    const REDIRECT_URI = `${process.env.NEXT_PUBLIC_URL}/api/auth/callback`; 
+
+    console.log("GCPに登録すべきURI:", REDIRECT_URI);
     
     // Googleカレンダーの予定を作成・編集するための権限 (スコープ)
     const SCOPE = 'https://www.googleapis.com/auth/calendar.events'; 
